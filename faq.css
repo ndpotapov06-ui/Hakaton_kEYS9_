@@ -1,0 +1,77 @@
+/* Блоки «Частые вопросы» и «Связаться» + поправки меню под 2 новых пункта */
+.qa-section{--qa-brand:var(--color-brand,#1479d8);--qa-brand-dark:var(--color-brand-dark,#0f62b3);--qa-ink:#111;--qa-muted:#6b7480;
+  padding:64px 0;background:#fff;color:var(--qa-ink);scroll-margin-top:72px;font-family:inherit}
+.qa-section *{box-sizing:border-box}
+.qa-wrap{width:min(860px,100% - 40px);margin-inline:auto}
+.qa-section ul{list-style:none;margin:0;padding:0}
+.qa-section h2,.qa-section h3,.qa-section p{margin:0}
+.qa-title{font-weight:300;font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.15}
+.qa-title span{color:var(--qa-brand)}
+.qa-title--sm{font-size:clamp(1.25rem,3vw,1.75rem)}
+.qa-title--sm span{display:inline-block;margin-top:6px;font-size:.72em;line-height:1.3}
+
+/* аккордеон */
+.qa-list{display:grid;gap:14px;margin-top:44px}
+.qa-item{border:1.5px solid var(--qa-ink);border-radius:6px;background:#fff}
+.qa-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 20px;cursor:pointer;font:500 clamp(14px,1.8vw,16px)/1.3 inherit;font-family:inherit}
+.qa-btn:focus-visible{outline:3px solid var(--qa-brand);outline-offset:3px;border-radius:6px}
+.qa-icon{position:relative;flex:none;width:16px;height:16px}
+.qa-icon::before,.qa-icon::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.5px;background:currentColor;transition:transform .25s,width .25s}
+.qa-icon::before{transform:translate(-50%,-50%)}
+.qa-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa-btn[aria-expanded="true"] .qa-icon::before{width:10px;transform:translate(-75%,-25%) rotate(-45deg)}
+.qa-btn[aria-expanded="true"] .qa-icon::after{width:10px;transform:translate(-25%,-25%) rotate(45deg)}
+.qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.qa-a__in{overflow:hidden;padding:0 20px;display:grid;gap:12px;font-size:13px;line-height:1.55;color:#333}
+.qa-item.is-open .qa-a{grid-template-rows:1fr}
+.qa-item.is-open .qa-a__in{padding-top:4px;padding-bottom:20px}
+.qa-law{font-size:12.5px;color:var(--qa-muted)}
+
+/* контакты */
+.qa-section--ask{padding-bottom:96px}
+.qa-contacts{display:flex;flex-wrap:wrap;gap:24px;margin-top:36px}
+.qa-cta{display:block;width:88px;height:88px;border-radius:20px;transition:transform .2s,box-shadow .2s}
+.qa-cta img{display:block;width:100%;height:100%}
+.qa-cta:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,121,216,.35)}
+.qa-cta:focus-visible{outline:3px solid var(--qa-brand);outline-offset:4px}
+
+@media (max-width:640px){
+  .qa-section{padding:48px 0}
+  .qa-section--faq{background:var(--qa-brand);color:#fff}
+  .qa-section--faq .qa-title,.qa-section--faq .qa-title span{color:#fff;font-weight:600;font-size:15px;text-transform:uppercase}
+  .qa-list{margin-top:24px;gap:10px}
+  .qa-item{border:0;color:var(--qa-ink);border-radius:4px}
+  .qa-btn{padding:12px 14px;font-size:13px}
+  .qa-a__in{padding-inline:14px}
+  .qa-contacts{gap:16px;justify-content:space-between}
+  .qa-cta{width:72px;height:72px;border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .qa-a,.qa-icon::before,.qa-icon::after,.qa-cta{transition:none}
+  .qa-cta:hover{transform:none}
+}
+
+/* в шапке стало 8 пунктов: на средних экранах ужимаем, чтобы всё влезло */
+@media (min-width:1024px) and (max-width:1535px){
+  .site-header nav ul{gap:16px}
+  .site-header nav a{font-size:14px}
+}
+@media (min-width:1024px) and (max-width:1399px){
+  .site-header a[href^="tel:"]{display:none}
+}
+
+/* окно с номером MAX */
+.qa-dialog{border:0;padding:0;border-radius:12px;max-width:min(420px,100% - 32px);width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:inherit;color:#111}
+.qa-dialog::backdrop{background:rgba(10,27,38,.6)}
+.qa-dialog__box{position:relative;padding:32px 28px 28px;display:grid;gap:12px}
+.qa-dialog h3{margin:0;font-size:20px;font-weight:600;padding-right:28px}
+.qa-dialog p{margin:0;font-size:14px;color:#555}
+.qa-dialog .qa-dialog__num{font-size:24px;font-weight:600;color:#111;letter-spacing:.01em}
+.qa-dialog__close{all:unset;position:absolute;right:14px;top:10px;width:32px;height:32px;display:grid;place-items:center;font-size:26px;line-height:1;cursor:pointer;border-radius:50%}
+.qa-dialog__close:hover{background:#eef2f6}
+.qa-dialog__close:focus-visible,.qa-dialog__btn:focus-visible{outline:3px solid var(--color-brand,#1479d8);outline-offset:2px}
+.qa-dialog__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.qa-dialog__btn{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 20px;border-radius:4px;background:var(--color-brand,#1479d8);color:#fff;font:500 14px/1 inherit;font-family:inherit;transition:background-color .2s}
+.qa-dialog__btn:hover{background:var(--color-brand-dark,#0f62b3)}
+.qa-dialog__btn--ghost{background:transparent;color:var(--color-brand,#1479d8);box-shadow:inset 0 0 0 1.5px currentColor}
+.qa-dialog__btn--ghost:hover{background:#eef6fe}

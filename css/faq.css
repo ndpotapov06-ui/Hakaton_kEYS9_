@@ -1,0 +1,228 @@
+@font-face{
+  font-family:'Gotham Pro';
+  src:url('../fonts/gothampro_light.woff2') format('woff2'),
+      url('../fonts/gothampro_light.ttf') format('truetype');
+  font-weight:300;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham Pro';
+  src:url('../fonts/gothampro_lightitalic.woff2') format('woff2'),
+      url('../fonts/gothampro_lightitalic.ttf') format('truetype');
+  font-weight:300;
+  font-style:italic;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham Pro';
+  src:url('../fonts/gothampro.woff2') format('woff2'),
+      url('../fonts/gothampro.ttf') format('truetype');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham Pro';
+  src:url('../fonts/gothampro_italic.woff2') format('woff2'),
+      url('../fonts/gothampro_italic.ttf') format('truetype');
+  font-weight:400;
+  font-style:italic;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham Pro';
+  src:url('../fonts/gothampro_medium.woff2') format('woff2'),
+      url('../fonts/gothampro_medium.ttf') format('truetype');
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham Pro';
+  src:url('../fonts/gothampro_mediumitalic.woff2') format('woff2'),
+      url('../fonts/gothampro_mediumitalic.ttf') format('truetype');
+  font-weight:500;
+  font-style:italic;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham Pro';
+  src:url('../fonts/gothampro_bold.woff2') format('woff2'),
+      url('../fonts/gothampro_bold.ttf') format('truetype');
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham Pro';
+  src:url('../fonts/gothampro_bolditalic.woff2') format('woff2'),
+      url('../fonts/gothampro_bolditalic.ttf') format('truetype');
+  font-weight:700;
+  font-style:italic;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham Pro';
+  src:url('../fonts/gothampro_black.woff2') format('woff2'),
+      url('../fonts/gothampro_black.ttf') format('truetype');
+  font-weight:900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Gotham Pro';
+  src:url('../fonts/gothampro_blackitalic.woff2') format('woff2'),
+      url('../fonts/gothampro_blackitalic.ttf') format('truetype');
+  font-weight:900;
+  font-style:italic;
+  font-display:swap;
+}
+
+body{
+  font-family:'Gotham Pro',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+
+/* Минимальный слой FAQ и навигации поверх оригинального сайта */
+.qa-section{
+  --qa-brand:var(--color-brand,#1479d8);
+  --qa-brand-dark:var(--color-brand-dark,#0f62b3);
+  --qa-ink:#111827;
+  --qa-muted:#6b7480;
+  padding:72px 0;
+  background:#fff;
+  color:var(--qa-ink);
+  scroll-margin-top:84px;
+}
+.qa-section *{box-sizing:border-box}
+.qa-wrap{width:min(920px,100% - 40px);margin-inline:auto}
+.qa-section ul{list-style:none;margin:0;padding:0}
+.qa-title{font-weight:300;font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.18;margin:0 0 44px}
+.qa-title span{color:var(--qa-brand)}
+.qa-title--sm{font-size:clamp(1.35rem,3vw,1.9rem);font-weight:600;margin:0;color:#0f172a}
+
+.qa-section--faq{padding-bottom:44px}
+.qa-list{display:grid;gap:14px;margin-top:44px}
+.qa-item{border:1.5px solid #e2e8f0;border-radius:10px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.qa-item.is-open{border-color:var(--qa-brand);box-shadow:0 6px 20px rgba(20,121,216,.08)}
+.qa-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 22px;cursor:pointer;font:500 clamp(14px,1.8vw,16px)/1.35 inherit;color:var(--qa-ink)}
+.qa-icon{position:relative;flex:none;width:16px;height:16px;color:var(--qa-brand)}
+.qa-icon::before,.qa-icon::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:1.8px;background:currentColor;border-radius:2px;transition:transform .25s,width .25s}
+.qa-icon::before{transform:translate(-50%,-50%)}
+.qa-icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qa-btn[aria-expanded="true"] .qa-icon::before{width:10px;transform:translate(-75%,-25%) rotate(-45deg)}
+.qa-btn[aria-expanded="true"] .qa-icon::after{width:10px;transform:translate(-25%,-25%) rotate(45deg)}
+.qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.qa-a__in{overflow:hidden;padding:0 22px;display:grid;gap:12px;font-size:14px;line-height:1.6;color:#334155}
+.qa-item.is-open .qa-a{grid-template-rows:1fr}
+.qa-item.is-open .qa-a__in{padding-top:2px;padding-bottom:20px}
+.qa-law{font-size:12.5px;color:var(--qa-muted)}
+
+.qa-section--ask{padding-top:16px;padding-bottom:76px}
+.qa-ask-card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:32px;box-shadow:0 8px 24px rgba(15,23,42,.04)}
+.qa-ask-card__head{margin-bottom:24px}
+.qa-ask-badge{display:inline-flex;padding:5px 12px;border-radius:999px;background:rgba(20,121,216,.12);color:#0f62b3;font-size:12px;font-weight:600;margin-bottom:12px}
+.qa-ask-subtitle{margin:8px 0 0;font-size:15px;line-height:1.5;color:#475569;max-width:560px}
+.qa-contacts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qa-contact-btn{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#fff;border:1px solid #dbe4ef;border-radius:14px;text-decoration:none;color:#0f172a;transition:transform .18s,box-shadow .18s,border-color .18s}
+.qa-contact-btn:hover{transform:translateY(-2px);border-color:#1479d8;box-shadow:0 10px 24px rgba(20,121,216,.14)}
+.qa-contact-btn__icon{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#1479d8 0%,#0b5bb0 100%);color:#fff}
+.qa-contact-btn__text{display:grid;gap:2px;min-width:0}
+.qa-contact-btn__title{font-size:15px;font-weight:600;color:#0f172a}
+.qa-contact-btn__sub{font-size:12.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qa-contact-btn__arrow{margin-left:auto;font-size:16px;color:#94a3b8}
+
+.qa-contacts-section{padding:72px 0 80px;background:#f5f7fa;color:#111827;scroll-margin-top:84px}
+.qa-contacts-head{text-align:center;margin-bottom:40px}
+.qa-contacts-lead{font-size:16px;color:#475569;margin:0}
+.qa-contacts-card{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:32px;box-shadow:0 10px 30px rgba(15,23,42,.04)}
+.qa-contacts-grid-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.qa-info-badge{display:inline-flex;padding:4px 12px;border-radius:999px;background:rgba(20,121,216,.1);color:#0f62b3;font-size:12px;font-weight:600;margin-bottom:12px}
+.qa-info-name{font-size:20px;font-weight:600;color:#0f172a;margin:0 0 12px}
+.qa-info-list{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px;color:#475569}
+.qa-info-list li{position:relative;padding-left:18px}
+.qa-info-list li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:#1479d8}
+.qa-requisites{margin:12px 0 0;display:grid;gap:14px}
+.qa-requisites div{display:grid;gap:3px;padding-bottom:12px;border-bottom:1px solid #eef2f6}
+.qa-requisites div:last-child{border-bottom:0;padding-bottom:0}
+.qa-requisites dt{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+.qa-requisites dd{margin:0;font-size:15px;font-weight:500;color:#0f172a}
+
+/* Мобильный бургер и выезжающее справа меню */
+.qa-mobile-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:0 9px;border:1px solid #dbe4ef;border-radius:10px;background:#fff;color:#111827;cursor:pointer}
+.qa-mobile-burger span{display:block;width:100%;height:2px;background:currentColor;border-radius:2px}
+@media (min-width:1024px){.qa-mobile-burger,#mobile-menu{display:none !important}}
+
+.qa-mobile-drawer[hidden]{display:none}
+.qa-mobile-drawer{position:fixed;inset:0;z-index:100;pointer-events:none}
+.qa-mobile-drawer.is-open{pointer-events:auto}
+.qa-mobile-drawer__backdrop{position:fixed;inset:0;background:rgba(15,23,42,.5);opacity:0;transition:opacity .28s cubic-bezier(.22,1,.36,1)}
+.qa-mobile-drawer.is-open .qa-mobile-drawer__backdrop{opacity:1}
+.qa-mobile-drawer__panel{position:fixed;top:0;right:0;bottom:0;z-index:101;width:min(340px,88vw);height:100%;background:#fff;padding:20px;display:flex;flex-direction:column;gap:20px;box-shadow:-12px 0 36px rgba(15,23,42,.18);transform:translateX(100%);transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.qa-mobile-drawer.is-open .qa-mobile-drawer__panel{transform:translateX(0)}
+.qa-mobile-drawer__head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #e5e7eb}
+.qa-mobile-drawer__close{width:36px;height:36px;border:0;border-radius:999px;background:#f1f5f9;color:#0f172a;font-size:24px;line-height:1;cursor:pointer}
+.qa-mobile-drawer__nav{display:flex;flex-direction:column;gap:4px}
+.qa-mobile-drawer__nav a{padding:11px 12px;border-radius:10px;color:#111827;font-size:15px;text-decoration:none}
+.qa-mobile-drawer__nav a:hover{background:#eff6ff;color:#1479d8}
+.qa-mobile-drawer__foot{margin-top:auto;display:grid;gap:10px;padding-top:14px;border-top:1px solid #e5e7eb}
+.qa-mobile-drawer__phone{text-align:center;font-size:15px;font-weight:700;color:#0f172a;text-decoration:none;padding:8px}
+.qa-mobile-drawer__cta{text-align:center;padding:12px 16px;border-radius:999px;background:#1479d8;color:#fff;font-size:14px;font-weight:500;text-decoration:none}
+
+@media (max-width:768px){
+  .qa-contacts-grid,.qa-contacts-grid-info{grid-template-columns:1fr;gap:16px}
+  .qa-ask-card,.qa-contacts-card{padding:22px 16px;border-radius:16px}
+}
+
+/* Модалка MAX */
+.qa-dialog{border:0;padding:0;border-radius:14px;max-width:min(420px,100% - 32px);width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);color:#111}
+.qa-dialog::backdrop{background:rgba(10,27,38,.6)}
+.qa-dialog__box{position:relative;padding:32px 28px 28px;display:grid;gap:12px}
+.qa-dialog h3{margin:0;font-size:20px;font-weight:600;padding-right:28px}
+.qa-dialog p{margin:0;font-size:14px;color:#555}
+.qa-dialog .qa-dialog__num{font-size:24px;font-weight:600;color:#111}
+.qa-dialog__close{all:unset;position:absolute;right:14px;top:10px;width:32px;height:32px;display:grid;place-items:center;font-size:26px;cursor:pointer;border-radius:50%}
+.qa-dialog__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.qa-dialog__btn{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 20px;border-radius:8px;background:#1479d8;color:#fff;font:500 14px/1 inherit}
+.qa-dialog__btn--ghost{background:transparent;color:#1479d8;box-shadow:inset 0 0 0 1.5px currentColor}
+
+
+/* Шапка: вверху прозрачная (белый логотип и текст) -> при скролле белая (синий логотип и чёрный текст) */
+header.site-header{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:50;
+  background:transparent;
+  color:#ffffff;
+  transition:background-color .25s ease,color .25s ease,box-shadow .25s ease;
+}
+header.site-header nav a,
+header.site-header .site-header__link,
+header.site-header a[href^="tel:"]{
+  color:#ffffff;
+  transition:color .25s ease;
+}
+header.site-header .site-logo{
+  filter:brightness(0) invert(1);
+  transition:filter .25s ease;
+}
+header.site-header.is-scrolled,
+header.site-header[data-scrolled="true"]{
+  background:#ffffff;
+  color:#111827;
+  box-shadow:0 4px 18px rgba(15,23,42,.08);
+}
+header.site-header.is-scrolled nav a,
+header.site-header.is-scrolled .site-header__link,
+header.site-header.is-scrolled a[href^="tel:"],
+header.site-header[data-scrolled="true"] nav a,
+header.site-header[data-scrolled="true"] .site-header__link,
+header.site-header[data-scrolled="true"] a[href^="tel:"]{
+  color:#111827;
+}
+header.site-header.is-scrolled .site-logo,
+header.site-header[data-scrolled="true"] .site-logo{
+  filter:none;
+}
